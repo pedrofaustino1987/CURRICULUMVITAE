@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franco Pedro Benitez - Programador</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        /* =====================================
+        ESTILOS BASE Y CONTENEDOR PRINCIPAL
+        ===================================== 
+        */
+        body {
+            /* FUENTE: Times New Roman | TAMAÑO: 12pt */
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .cv-container {
+            width: 210mm; /* Ancho A4 */
+            min-height: 297mm; /* Alto A4 */
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0 0 0 / 10%);
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            margin: 20px 0;
+            position: relative; /* Base para posicionar la foto */
+            /* Agregamos una propiedad para que el pie de página se pegue al fondo */
+            justify-content: space-between; 
+        }
+
+        /* =====================================
+        ENCABEZADO NEGRO (HEADER)
+        ===================================== 
+        */
+        .header-black {
+            background-color: #333;
+            color: #fff; 
+            padding: 20px 10mm; /* MÁRGENES LATERALES: 10mm (1cm) */
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            box-sizing: border-box;
+            height: 120px; /* AGRANDADO */
+        }
+        
+        .name-container {
+            flex-grow: 1; 
+        }
+
+        .header-black h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 0;
+            text-transform: uppercase;
+            color: #fff; 
+        }
+
+        .title-container {
+            text-align: right; 
+        }
+
+        .header-black p {
+            font-size: 1.2em;
+            font-weight: 400;
+            margin: 0;
+            color: #fff; 
+        }
+        
+        /* =====================================
+        FOTO DE PERFIL (CONTENEDOR)
+        ===================================== 
+        */
+        .profile-photo-container {
+            position: absolute;
+            top: 155px; /* Ajustado para compensar el encabezado más grande */
+            right: 10mm; 
+            width: 180px; 
+            height: 180px; 
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #007bff;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .profile-photo-container img {
+            /* Reemplaza 'fotocv.jpg' con tu imagen */
+            content: url(fotocv.jpg);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 10%; 
+        }
+
+        /* =====================================
+        CONTENIDO Y SECCIONES
+        ===================================== 
+        */
+        /* Contenedor principal de contenido (sin márgenes verticales) */
+        .content-wrapper {
+            padding: 0 10mm; 
+            flex-grow: 1;
+        }
+        
+        /* Contenedor de PERFIL para aplicar márgenes */
+        .header-content-wrapper {
+            padding: 20px 10mm 0 10mm; 
+        }
+
+        /* Título de Sección (General, sin borde) */
+        h2 {
+            font-size: 1.4em;
+            font-weight: 500;
+            color: #555;
+            padding-bottom: 5px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        
+        /* Título de Sección (Específico: Vuelve a aplicar la raya azul solo a secciones inferiores) */
+        .content-wrapper h2 {
+            border-bottom: 2px solid #007bff; 
+        }
+        
+        /* Ajuste de margen para las secciones de ancho completo sin raya */
+        .experience-standalone-wrapper h2, 
+        .skills-standalone-wrapper h2, 
+        .academic-standalone-wrapper h2 { 
+            margin-bottom: 10px; 
+        }
+
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        p {
+            font-size: 1em; 
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 10px;
+            text-align: justify; 
+        }
+        
+        /* ESTILO ESPECÍFICO PARA EL TEXTO DEL PERFIL PARA EVITAR LA FOTO */
+        .profile-text {
+            margin-right: 210px !important; 
+        }
+        
+        /* ESTILO PARA EL SEPARADOR GRIS (CONTACTO) */
+        .separator-bar {
+            width: 100%;
+            background-color: #e0e0e0; 
+            margin-top: 10px; 
+            margin-bottom: 20px; 
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px 0; 
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.9em; 
+            color: #444; 
+            margin: 0 5mm; 
+        }
+
+        .contact-item i {
+            margin-right: 8px;
+            color: #007bff; 
+        }
+
+        .section-content {
+            margin-bottom: 20px;
+        }
+
+        /* ESTILOS DE TABLA */
+        .cv-table {
+            width: 100%;
+            border-collapse: collapse; 
+            margin-top: 5px; 
+            margin-bottom: 0; 
+        }
+
+        .cv-table th, .cv-table td {
+            border: none; 
+            padding: 10px;
+            text-align: left;
+            font-size: 0.9em;
+            vertical-align: top;
+            font-weight: normal; 
+        }
+
+        .cv-table th {
+            background-color: #fff; 
+            font-weight: normal;
+            color: #333;
+        }
+
+        /* ESTILOS DE BARRA DE PROGRESO DENTRO DE LA TABLA */
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #e9ecef; /* Fondo claro de la barra */
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #007bff; /* Color de relleno (Azul CV) */
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="cv-container">
+        <div class="header-black">
+            <div class="name-container">
+                <h1>FRANCO PEDRO BENITEZ</h1>
+            </div>
+            <div class="title-container">
+                <p>PROGRAMADOR</p>
+            </div>
+        </div>
+
+        <div class="profile-photo-container">
+            <img src="fotocv.jpg" alt="Foto de Perfil">
+        </div>
+
+        <div class="header-content-wrapper">
+            
+            <div class="section-content" style="margin-bottom: 0;">
+                <h2>PERFIL</h2>
+                <p class="profile-text">Soy un individuo apasionado por la tecnología, con una marcada sed de aprendizaje. Mi compromiso es mantenerme en constante actualización con las nuevas tendencias del sector. Esta curiosidad innata y mi entusiasmo me impulsan a dominar nuevas herramientas y conceptos, asegurando así una contribución relevante y adaptada a la vanguardia tecnológica.</p>
+            </div>
+        </div> 
+        
+        <div class="skills-standalone-wrapper" style="padding: 0 10mm;">
+            <div class="section-content">
+                <h2>HABILIDADES</h2>
+                <div class="skills-grid">
+                    </div>
+            </div>
+        </div>
+        
+        <div class="skills-standalone-wrapper" style="padding: 0 10mm;">
+            <div class="section-content">
+                <table class="cv-table">
+                    <thead>
+                        <tr>
+                            <th>Adaptabilidad</th>
+                            <th>Organizacion</th>
+                            <th>Trabajo en equipo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div></td>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div></td>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>Liderazgo</td>
+                            <td>Creatividad</td>
+                            <td>Pensamiento Critico</td>
+                        </tr>
+                        <tr>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div></td>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div></td>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 60%;"></div></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="separator-bar">
+            <div class="contact-item"><i class="fas fa-phone"></i> +54 3764696537</div>
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Barrio Miguel Lanus</div>
+            <div class="contact-item"><i class="fas fa-envelope"></i> evoglobal2019@gmail.com</div>
+        </div> 
+        
+        <div class="experience-standalone-wrapper" style="padding: 0 10mm;">
+            <div class="section-content">
+                <h2>EXPERIENCIA PROFESIONAL</h2>
+                
+                </div>
+
+            <div class="section-content">
+                <table class="cv-table">
+                    <thead>
+                        <tr>
+                            <th style="font-weight: bold;">Programador Backend</th>
+                            <th style="font-weight: bold;">Alumno particular - Benjamin Rojas</th>
+                            <th style="font-weight: bold;">Alumno particular - Angelina Gil</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>EnyelBFotografia</td>
+                            <td>Referencia: Rojas Celeste<br>Cel: 3765291892</td>
+                            <td>Referencia: Alicia Beatriz Soto<br>Cel: 3764310544</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="academic-standalone-wrapper" style="padding-top: 15px;">
+                <h2>FORMACIÓN ACADÉMICA</h2>
+                
+                <div class="section-content" style="margin-bottom: 5px;">
+                    <table class="cv-table">
+                        <thead>
+                            <tr>
+                                <th style="font-weight: bold;">Título Universitario</th>
+                                <th style="font-weight: bold;">Título Universitario</th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Profesorado de Educación Tecnológica</td>
+                                <td>Técnico Superior en Programación y Análisis de Sistemas</td>
+                                
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                </div>
+            </div>
+
+        <div class="content-wrapper">
+            </div>
+
+        <div class="footer-bar-black" style="
+            width: 100%;
+            background-color: #333; /* Fondo negro */
+            height: 80px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px; 
+        ">
+            <table style="width: 90%; color: #fff; border-collapse: collapse;">
+                <tr>
+                    <td style="width: 23.33%; text-align: left; padding: 5px; font-size: 0.9em; font-weight: bold;">IDIOMAS</td>
+                    <td style="width: 53.33%; text-align: left; padding: 5px; font-size: 0.9em; font-weight: bold;">INTERESES</td>
+                    <td style="width: 23.34%; text-align: left; padding: 5px; font-size: 0.9em; font-weight: bold;">SOFTWARE</td>
+                </tr>
+                <tr>
+                    <td style="width: 23.33%; text-align: left; padding: 5px; font-size: 0.8em; vertical-align: top;">
+                        Español: Nativo<br>
+                        Ingles: Intermedio
+                    </td>
+                    <td style="width: 53.33%; text-align: left; padding: 5px; font-size: 0.8em; vertical-align: top;">
+                        Tecnologia de Innovacion<br>
+                        Software de Codigo<br>
+                        Aprendizaje de Tecnologias
+                    </td>
+                    <td style="width: 23.34%; text-align: left; padding: 5px; font-size: 0.8em; vertical-align: top;">
+                        JavaScript (React.js, Node.js)<br>
+                        HTML5, CSS3<br>
+                        Bases de datos (SQL)
+                    </td>
+                </tr>
+            </table>
+            </div>
+        </div>
+</body>
+</html>
